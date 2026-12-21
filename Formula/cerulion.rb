@@ -3,30 +3,30 @@ class Cerulion < Formula
   desc "Zero-copy, deterministic communication for real-time robotics"
   homepage "https://github.com/cerulion-inc/cerulion"
   license "AGPL-3.0-only"
-  version "2.1.0"
+  version "2.2.0"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/cerulion-inc/cerulion/releases/download/v2.1.0/cerulion-2.1.0-aarch64-apple-darwin.tar.gz"
-      sha256 "074026954e2bdbe3947992dac7d09665812774831ec10dfd1f20a50e922fe551"
+      url "https://github.com/cerulion-inc/cerulion/releases/download/v2.2.0/cerulion-2.2.0-aarch64-apple-darwin.tar.gz"
+      sha256 "9621d8a5ca3ef74626e899db6cc28e167ddc3b66148ba38fe58b8e77c6cc1cbb"
     else
-      url "https://github.com/cerulion-inc/cerulion/releases/download/v2.1.0/cerulion-2.1.0-x86_64-apple-darwin.tar.gz"
-      sha256 "a40e2cd4c4a851742d6dd62d603c739f8f7e99162c435d374fd382db16f639e4"
+      url "https://github.com/cerulion-inc/cerulion/releases/download/v2.2.0/cerulion-2.2.0-x86_64-apple-darwin.tar.gz"
+      sha256 "ea5438e9023fafafdae9ae0cc3301374c0e2773b2f798e053c81e4a6fa2817b2"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/cerulion-inc/cerulion/releases/download/v2.1.0/cerulion-2.1.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "8e3c85d7bb299230b8ac6c8e0f6d51fb666e0b91764075669449e126709bba97"
+      url "https://github.com/cerulion-inc/cerulion/releases/download/v2.2.0/cerulion-2.2.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "6c353fdf094c1d57d04036ad2158c011567452d6f307faf8f9a58aeb67649187"
     else
-      url "https://github.com/cerulion-inc/cerulion/releases/download/v2.1.0/cerulion-2.1.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "41a69c359d83ed7e7bd66c6897a9b9a46e229f80e3bb7f3038ba48703611d67d"
+      url "https://github.com/cerulion-inc/cerulion/releases/download/v2.2.0/cerulion-2.2.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "864bb2acaacf622f97302ea6b83283f83a7991de84d9f643557a5aa0602f7f30"
     end
   end
 
   def install
-    ["cerulion", "cerulion-netd", "cerulion-connectd", "cerulion-remoted"].each do |binary|
+    ["cerulion", "cerulion-netd", "cerulion-connectd", "cerulion-remoted", "cerulion-rcpd"].each do |binary|
       path = Dir["{,*/}#{binary}"].find { |candidate| File.file?(candidate) }
       odie "release archive is missing #{binary}" unless path
       bin.install path
@@ -119,6 +119,7 @@ class Cerulion < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/cerulion --version")
+    assert_match version.to_s, shell_output("#{bin}/cerulion-rcpd --version")
     assert_predicate bin/"harness", :directory?
     assert_predicate bin/"harness/rcp.sh", :file?
     assert_predicate bin/"harness/install.sh", :file?
